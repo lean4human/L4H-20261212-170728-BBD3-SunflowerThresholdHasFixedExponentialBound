@@ -24,6 +24,30 @@
           "value": "猜想问的是，对每个固定的花瓣数，集族规模是否只需达到以成员大小为指数、底数固定的阈值，就能保证出现向日葵。形式命题明确了量词顺序和公共交集，证明或否证均可回答一般情形。"
         }
       },
+      "review": {
+        "boundary_cases": "For k = 1 a singleton subfamily works with its member as core. For k = 2 the core is the intersection of the two selected sets. For n = 1 exactly k distinct singleton sets suffice, and k minus one cannot suffice. Disjoint selected sets give the empty core, the empty family refutes m = 0 for positive k, and the target ranges over n > 0.",
+        "correspondence": {
+          "conclusion": "For each positive k there is a single positive base c such that every positive n has a sufficient natural threshold m strictly below c^n. Each qualifying F contains a subfamily S of cardinality k and a core K shared by every intersection of two distinct members of S.",
+          "correspondence": "The least sufficient threshold is at most every sufficient m, and it is itself sufficient, which gives both directions of the strict inequality equivalence. A real positive base can be rounded up to a positive integer without decreasing any power with positive integer exponent. Injectively relabeling the finite union of the members of F as natural numbers preserves cardinalities, distinctness, and intersections, and the resulting subfamily and core can be transported back.",
+          "definitions": "An n-uniform family F is a finite collection of distinct sets, each having exactly n elements. Its k-sunflower is a subfamily S of exactly k members whose distinct pairs all intersect in a single core K. A sufficient threshold m forces such a subfamily whenever the number of members of F is at least m, and f(n,k) is the least such m.",
+          "hypotheses": "The quantifiers take a positive integer k, then a positive base c, then a positive integer n, then a natural threshold m. For each F of distinct finite sets, the implication assumes every member has cardinality n and F has at least m members. No upper bound on the ground set size or VC dimension appears in the target.",
+          "reviewer": "site-review-O9MxqlJtQv5eYQvff9yZMHSG73BzA8aWVIk_LOtjRaU",
+          "scope": "The target is the general Erdős–Rado sunflower conjecture for positive k and n. The offer immediately following equation (1) is for the particular case k = 3. A fixed VC-dimension hypothesis describes the cited restricted result, and Erdős Problems #857 refers to the weak sunflower problem using a different formulation.",
+          "source_statement": "Erdős Problems #20 defines f(n,k) by the least sunflower-forcing size of an n-uniform family and asks whether f(n,k) < c_k^n. Erdős states the same fixed-base inequality for f_k(n) in Section I, Problem 1, equation (1) of his 1981 paper and explicitly says that c_k depends only on k."
+        },
+        "dependencies": "The target imports Mathlib for natural-number arithmetic and finite-set operations. The correspondence uses the existence and leastness of a sufficient natural threshold, monotonicity of positive powers when the base is enlarged, and finite injective relabeling. The pinned upstream `Erdos20.erdos_20` supplies the statement for comparison, and the classical factorial bound supplies finiteness of the threshold.",
+        "domains": "The frozen proposition quantifies over natural numbers k, c, n and m, and explicitly requires k, c and n to be positive. The nested finite sets F and S represent finite families of distinct finite sets of natural numbers. For a family on any ground set, its finitely many finite members have a finite union, and an injection of that union into the natural numbers supplies the same instance.",
+        "evidence": {
+          "audit_sha256": "04cb433d5b1d829d5805375bbb4329cc9c97b567c39a5e2242fca8444397caac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cd0ca2a20b2da9a7899c6f35e93381e2f65e819bb8364b6ec1fe11727a41b46"
+        },
+        "nonvacuity": "For any positive n and any prescribed finite size b, there is an n-uniform family of size b on the natural numbers, obtained from b disjoint blocks of size n. Every candidate threshold m is therefore met by some families, and families whose size is less than k cannot satisfy the required conclusion. The classical factorial bound supplies a finite sufficient threshold for k at least two, and the singleton case has threshold one.",
+        "preparer": "site-publication-572f61828271eac69df4c1d73dd3d24cd095c7b8",
+        "reviewer": "site-review-O9MxqlJtQv5eYQvff9yZMHSG73BzA8aWVIk_LOtjRaU",
+        "source_sha256": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d",
+        "target_digest": "02bd7e86f55671095978a5bba3d2c4433579797f015cb8fccd35c03051ab5d32"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "572f61828271eac69df4c1d73dd3d24cd095c7b8",
         "sha256": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "02bd7e86f55671095978a5bba3d2c4433579797f015cb8fccd35c03051ab5d32"
     }
   }
