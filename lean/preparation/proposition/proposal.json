@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $n$ and $k$, let $f(n,k)$ be the least nonnegative integer $m$ such that every finite family $\\mathcal F$ of distinct $n$-element sets with $|\\mathcal F|\\ge m$ contains a $k$-sunflower.",
+      "id": "least-threshold",
+      "lean_fragment": "∃ m : ℕ, m < c ^ n ∧\n        ∀ F : Finset (Finset ℕ),\n          (∀ A ∈ F, A.card = n) →\n          m ≤ F.card →\n          ∃ S : Finset (Finset ℕ),\n            S ⊆ F ∧ S.card = k ∧\n              ∃ K : Finset ℕ,\n                ∀ A ∈ S, ∀ B ∈ S, A ≠ B → A ∩ B = K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 1$, is there a constant $c_k>0$ depending only on $k$ such that the following holds for every integer $n\\ge 1$?\n$$f(n,k)<c_k^n.$$",
+      "id": "fixed-base",
+      "lean_fragment": "∀ k : ℕ, 0 < k →\n  ∃ c : ℕ, 0 < c ∧\n    ∀ n : ℕ, 0 < n →\n      ∃ m : ℕ, m < c ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对任意有限集族 $\\mathcal F$，若其成员是互不相同的 $n$ 元集合，且 $|\\mathcal F|\\ge m$，则 $\\mathcal F$ 含有一个 $k$ 瓣向日葵。",
+      "id": "uniform-family",
+      "lean_fragment": "∀ F : Finset (Finset ℕ),\n          (∀ A ∈ F, A.card = n) →\n          m ≤ F.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一个 $k$ 瓣向日葵是满足 $|\\mathcal S|=k$ 的子集族 $\\mathcal S\\subseteq\\mathcal F$。",
+      "id": "petal-subfamily",
+      "lean_fragment": "∃ S : Finset (Finset ℕ),\n            S ⊆ F ∧ S.card = k ∧\n              ∃ K : Finset ℕ,\n                ∀ A ∈ S, ∀ B ∈ S, A ≠ B → A ∩ B = K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "它有一个公共核心 $K$，使任意两个不同成员 $A,B\\in\\mathcal S$ 都满足 $A\\cap B=K$。核心可以为空",
+      "id": "common-core",
+      "lean_fragment": "∃ K : Finset ℕ,\n                ∀ A ∈ S, ∀ B ∈ S, A ≠ B → A ∩ B = K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ground set is arbitrary.",
+      "id": "arbitrary-ground-set",
+      "lean_fragment": "∀ F : Finset (Finset ℕ),\n          (∀ A ∈ F, A.card = n) →\n          m ≤ F.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-572f61828271eac69df4c1d73dd3d24cd095c7b8",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the conjecture using a sufficient threshold chosen after the member size and before the family. It specifies exact subfamily cardinality and a single core shared by every distinct pair. The sufficient-threshold formulation is equivalent to the least-threshold formulation, so a proof or disproof of this target answers the general conjecture.",
+      "credit": "Paul Erdős and Richard Rado proposed the problem, as Erdős records in Section I, Problem 1 of his 1981 paper. Erdős and Rado established the factorial-scale bound. The cited papers credit Alweiss, Lovett, Wu, and Zhang with a polylogarithmic-base bound, Bell, Chueluecha, and Warnke with a logarithmic-base bound, and Ge, Wang, Xu, and Zhao with an exponential bound under a fixed VC-dimension constraint. The Formal Conjectures Authors supplied the upstream statement, and HowieHwong formalized the classical factorial estimate.",
+      "motivation": "For a fixed number of petals, the conjecture asks whether a single exponential base can force a sunflower in uniform families of every positive member size. The classical factorial-scale bound makes the threshold finite, and the cited logarithmic-base bounds show why removing the dependence of the base on member size is the remaining issue.",
+      "statement": "For positive integers $n$ and $k$, let $f(n,k)$ be the least nonnegative integer $m$ such that every finite family $\\mathcal F$ of distinct $n$-element sets with $|\\mathcal F|\\ge m$ contains a $k$-sunflower. For each $k\\ge 1$, is there a constant $c_k>0$ depending only on $k$ such that the following holds for every integer $n\\ge 1$?\n$$f(n,k)<c_k^n.$$",
+      "title": "Erdős–Rado Sunflower Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 在给定成员大小之后、给定集族之前选定充分阈值，并明确要求子集族恰有指定数量的成员，任意两个不同成员共用同一个交集。充分阈值表述与最小阈值表述等价，证明或否证该目标都可回答一般猜想。",
+      "credit": "Paul Erdős 在 1981 年论文第 I 节第 1 题中记载，这是他与 Richard Rado 共同提出的问题。Erdős 和 Rado 给出阶乘量级上界。所引论文分别记载 Alweiss、Lovett、Wu、Zhang 的多对数级底数上界，Bell、Chueluecha、Warnke 的对数级底数上界，以及 Ge、Wang、Xu、Zhao 在 VC 维有固定上界时得到的指数上界。Formal Conjectures 作者团队提供上游命题，HowieHwong 形式化了经典阶乘估计。",
+      "motivation": "固定花瓣数后，猜想问同一个指数底数能否适用于所有正的成员大小，从而保证等势集族中出现向日葵。经典的阶乘量级上界保证充分阈值有限，所引对数级底数上界仍随成员大小变化。",
+      "statement": "给定正整数 $n$ 和 $k$，令 $f(n,k)$ 为满足下述性质的最小非负整数 $m$。对任意有限集族 $\\mathcal F$，若其成员是互不相同的 $n$ 元集合，且 $|\\mathcal F|\\ge m$，则 $\\mathcal F$ 含有一个 $k$ 瓣向日葵。对每个 $k\\ge 1$，是否存在仅依赖于 $k$ 的常数 $c_k>0$，使得对每个正整数 $n$ 均有\n$$f(n,k)<c_k^n\\,?$$",
+      "title": "埃尔德什–拉多向日葵猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-170728-BBD3-SunflowerThresholdHasFixedExponentialBound",
+  "review_scope": {
+    "boundary_cases": "For k = 1 a singleton subfamily works with its member as core. For k = 2 the core is the intersection of the two selected sets. For n = 1 exactly k distinct singleton sets suffice, and k minus one cannot suffice. Disjoint selected sets give the empty core, the empty family refutes m = 0 for positive k, and the target ranges over n > 0.",
+    "correspondence": {
+      "conclusion": "For each positive k there is a single positive base c such that every positive n has a sufficient natural threshold m strictly below c^n. Each qualifying F contains a subfamily S of cardinality k and a core K shared by every intersection of two distinct members of S.",
+      "correspondence": "The least sufficient threshold is at most every sufficient m, and it is itself sufficient, which gives both directions of the strict inequality equivalence. A real positive base can be rounded up to a positive integer without decreasing any power with positive integer exponent. Injectively relabeling the finite union of the members of F as natural numbers preserves cardinalities, distinctness, and intersections, and the resulting subfamily and core can be transported back.",
+      "definitions": "An n-uniform family F is a finite collection of distinct sets, each having exactly n elements. Its k-sunflower is a subfamily S of exactly k members whose distinct pairs all intersect in a single core K. A sufficient threshold m forces such a subfamily whenever the number of members of F is at least m, and f(n,k) is the least such m.",
+      "hypotheses": "The quantifiers take a positive integer k, then a positive base c, then a positive integer n, then a natural threshold m. For each F of distinct finite sets, the implication assumes every member has cardinality n and F has at least m members. No upper bound on the ground set size or VC dimension appears in the target.",
+      "reviewer": "site-review-O9MxqlJtQv5eYQvff9yZMHSG73BzA8aWVIk_LOtjRaU",
+      "scope": "The target is the general Erdős–Rado sunflower conjecture for positive k and n. The offer immediately following equation (1) is for the particular case k = 3. A fixed VC-dimension hypothesis describes the cited restricted result, and Erdős Problems #857 refers to the weak sunflower problem using a different formulation.",
+      "source_statement": "Erdős Problems #20 defines f(n,k) by the least sunflower-forcing size of an n-uniform family and asks whether f(n,k) < c_k^n. Erdős states the same fixed-base inequality for f_k(n) in Section I, Problem 1, equation (1) of his 1981 paper and explicitly says that c_k depends only on k."
+    },
+    "dependencies": "The target imports Mathlib for natural-number arithmetic and finite-set operations. The correspondence uses the existence and leastness of a sufficient natural threshold, monotonicity of positive powers when the base is enlarged, and finite injective relabeling. The pinned upstream `Erdos20.erdos_20` supplies the statement for comparison, and the classical factorial bound supplies finiteness of the threshold.",
+    "domains": "The frozen proposition quantifies over natural numbers k, c, n and m, and explicitly requires k, c and n to be positive. The nested finite sets F and S represent finite families of distinct finite sets of natural numbers. For a family on any ground set, its finitely many finite members have a finite union, and an injection of that union into the natural numbers supplies the same instance.",
+    "nonvacuity": "For any positive n and any prescribed finite size b, there is an n-uniform family of size b on the natural numbers, obtained from b disjoint blocks of size n. Every candidate threshold m is therefore met by some families, and families whose size is less than k cannot satisfy the required conclusion. The classical factorial bound supplies a finite sufficient threshold for k at least two, and the singleton case has threshold one.",
+    "preparer": "site-publication-572f61828271eac69df4c1d73dd3d24cd095c7b8",
+    "reviewer": "site-review-O9MxqlJtQv5eYQvff9yZMHSG73BzA8aWVIk_LOtjRaU",
+    "source_sha256": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d",
+    "target_digest": "02bd7e86f55671095978a5bba3d2c4433579797f015cb8fccd35c03051ab5d32"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Richard Rado"
+    ],
+    "locator": "Erdős (1981), Section I, Problem 1, equation (1). Erdős Problems #20. ／ Erdős（1981），第 I 节第 1 题，式（1），对应 Erdős Problems 第 20 题。",
+    "path": "README.md",
+    "prior_credit": "Erdős and Rado established the factorial-scale bound. Alweiss, Lovett, Wu and Zhang obtained a polylogarithmic base, and Bell, Chueluecha and Warnke obtained a logarithmic base. Ge, Wang, Xu and Zhao proved the bounded VC-dimension case. The Formal Conjectures Authors supplied the upstream Lean statement. HowieHwong formalized the factorial bound. ／ Erdős 与 Rado 给出阶乘量级上界。Alweiss、Lovett、Wu、Zhang 将底数改进到多对数级，Bell、Chueluecha、Warnke 又改进到对数级。Ge、Wang、Xu、Zhao 解决了有界 VC 维情形。上游 Lean 命题来自 Formal Conjectures 作者团队。HowieHwong 形式化了阶乘上界。",
+    "revision": "572f61828271eac69df4c1d73dd3d24cd095c7b8",
+    "sha256": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d"
+  },
+  "source_digest": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d",
+  "sources": {
+    "README.md": {
+      "sha256": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ, 0 < k →\n  ∃ c : ℕ, 0 < c ∧\n    ∀ n : ℕ, 0 < n →\n      ∃ m : ℕ, m < c ^ n ∧\n        ∀ F : Finset (Finset ℕ),\n          (∀ A ∈ F, A.card = n) →\n          m ≤ F.card →\n          ∃ S : Finset (Finset ℕ),\n            S ⊆ F ∧ S.card = k ∧\n              ∃ K : Finset ℕ,\n                ∀ A ∈ S, ∀ B ∈ S, A ≠ B → A ∩ B = K\n)\n",
+    "state": "preparing",
+    "target_digest": "02bd7e86f55671095978a5bba3d2c4433579797f015cb8fccd35c03051ab5d32"
+  },
+  "target_id": "proposition"
+}
