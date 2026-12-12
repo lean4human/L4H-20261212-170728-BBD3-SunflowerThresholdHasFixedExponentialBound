@@ -32,8 +32,8 @@
         "locator": "Erdős (1981), Section I, Problem 1, equation (1). Erdős Problems #20. ／ Erdős（1981），第 I 节第 1 题，式（1），对应 Erdős Problems 第 20 题。",
         "path": "README.md",
         "prior_credit": "Erdős and Rado established the factorial-scale bound. Alweiss, Lovett, Wu and Zhang obtained a polylogarithmic base, and Bell, Chueluecha and Warnke obtained a logarithmic base. Ge, Wang, Xu and Zhao proved the bounded VC-dimension case. The Formal Conjectures Authors supplied the upstream Lean statement. HowieHwong formalized the factorial bound. ／ Erdős 与 Rado 给出阶乘量级上界。Alweiss、Lovett、Wu、Zhang 将底数改进到多对数级，Bell、Chueluecha、Warnke 又改进到对数级。Ge、Wang、Xu、Zhao 解决了有界 VC 维情形。上游 Lean 命题来自 Formal Conjectures 作者团队。HowieHwong 形式化了阶乘上界。",
-        "revision": "e4287f5ffddc8964fdf95611d3b63793f3400bb5",
-        "sha256": "5a8717344a05ab750a40508887463044567494870766185feade52d5cec63cdf"
+        "revision": "572f61828271eac69df4c1d73dd3d24cd095c7b8",
+        "sha256": "e866d9126a75c127a7a4be3ef189ce6a4fdf4b4747ddc000e656e8c674c6334d"
       },
       "state": "preparing",
       "target_digest": "02bd7e86f55671095978a5bba3d2c4433579797f015cb8fccd35c03051ab5d32"
